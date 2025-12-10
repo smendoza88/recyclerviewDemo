@@ -15,10 +15,16 @@ import java.util.List;
 
 public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
 
-  private List<Item> items;
+  public interface OnItemClickListener {
+    void onItemClick(Item item);
+  }
 
-  public MyAdapter(List<Item> items) {
+  private List<Item> items;
+  private OnItemClickListener listener;
+
+  public MyAdapter(List<Item> items, OnItemClickListener listener) {
     this.items = items;
+    this.listener = listener;
   }
 
   public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -29,6 +35,14 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
       super(itemView);
       imageItem = itemView.findViewById(R.id.imageItem);
       textItem = itemView.findViewById(R.id.textItem);
+    }
+
+    public void bind(Item item, OnItemClickListener listener) {
+      itemView.setOnClickListener(v -> {
+        if (listener != null) {
+          listener.onItemClick(item);
+        }
+      });
     }
   }
 
@@ -48,9 +62,11 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
 
     Glide.with(holder.itemView.getContext())
         .load(item.getImageUrl())
-        .placeholder(R.drawable.ic_launcher_foreground) // optional
-        .error(R.drawable.ic_launcher_foreground)       // optional
+        .placeholder(R.drawable.ic_launcher_foreground)
+        .error(R.drawable.ic_launcher_foreground)
         .into(holder.imageItem);
+
+    holder.bind(item, listener);
   }
 
   @Override
@@ -58,3 +74,4 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
     return items.size();
   }
 }
+

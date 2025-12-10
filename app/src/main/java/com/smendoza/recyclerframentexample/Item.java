@@ -4,10 +4,12 @@ package com.smendoza.recyclerframentexample;
 public class Item {
   private String title;
   private String imageUrl;
+  private String description;
 
-  public Item(String title, String imageUrl) {
+  public Item(String title, String imageUrl, String description) {
     this.title = title;
     this.imageUrl = imageUrl;
+    this.description = description;
   }
 
   public String getTitle() {
@@ -16,5 +18,9 @@ public class Item {
 
   public String getImageUrl() {
     return imageUrl;
+  }
+
+  public String getDescription() {
+    return description;
   }
 }
