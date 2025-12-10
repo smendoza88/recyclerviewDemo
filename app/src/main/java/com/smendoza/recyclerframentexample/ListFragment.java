@@ -28,28 +28,15 @@ public class ListFragment extends Fragment {
     RecyclerView recyclerView = view.findViewById(R.id.recyclerView);
     recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-    List<String> data = Arrays.asList(
-        "Apple",
-        "Banana",
-        "Cherry",
-        "Date",
-        "Elderberry",
-        "Fig",
-        "Grape",
-        "Apple-1",
-        "Banana-1",
-        "Cherry-1",
-        "Date-1",
-        "Elderberry-1",
-        "Fig-1",
-        "Grape-1"
+    List<Item> data = Arrays.asList(
+        new Item("Apple", "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg"),
+        new Item("Banana", "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg"),
+        new Item("Cherry",
+            "https://upload.wikimedia.org/wikipedia/commons/b/bb/Cherry_Stella444.jpg")
     );
 
-    // You can use ANY drawable here
-    int image = R.drawable.ic_launcher_foreground;
-
-    recyclerView.setAdapter(new MyAdapter(data, image));
+    recyclerView.setAdapter(new MyAdapter(data));
   }
+}
 
-  }
 

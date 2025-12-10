@@ -1,6 +1,5 @@
 package com.smendoza.recyclerframentexample;
 
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,16 +9,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.List;
 
 public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
 
-  private List<String> items;
-  private int imageResId; // image to show for every row (can be dynamic later)
+  private List<Item> items;
 
-  public MyAdapter(List<String> items, int imageResId) {
+  public MyAdapter(List<Item> items) {
     this.items = items;
-    this.imageResId = imageResId;
   }
 
   public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -43,8 +42,15 @@ public class MyAdapter extends RecyclerView.Adapter<MyAdapter.ViewHolder> {
 
   @Override
   public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-    holder.textItem.setText(items.get(position));
-    holder.imageItem.setImageResource(imageResId);
+    Item item = items.get(position);
+
+    holder.textItem.setText(item.getTitle());
+
+    Glide.with(holder.itemView.getContext())
+        .load(item.getImageUrl())
+        .placeholder(R.drawable.ic_launcher_foreground) // optional
+        .error(R.drawable.ic_launcher_foreground)       // optional
+        .into(holder.imageItem);
   }
 
   @Override
